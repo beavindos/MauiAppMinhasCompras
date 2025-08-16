@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMinhasCompras.MainPage"
+             Title="Minhas Compras">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label Text="Lista de Compras"
+               FontSize="22"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Button Text="Adicionar Item"
+                Clicked="AdicionarItem"
+                BackgroundColor="White"
+                CornerRadius="12" />
+
+        <CollectionView ItemsSource="{Binding Compras}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Remover"
+                                           BackgroundColor="Red"
+                                           Invoked="RemoverItem" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Frame Margin="5"
+                               Padding="10"
+                               BorderColor="Gray"
+                               CornerRadius="10">
+                            <Label Text="{Binding .}" FontSize="18" />
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
